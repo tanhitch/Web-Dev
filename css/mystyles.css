@@ -1,0 +1,251 @@
+body{
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #deddd8;
+}
+h1{
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+a{
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+h2, h3, h4, h5, h6{
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+.CSFont{
+    font-family: 'Comic Sans MS', cursive, sans-serif !important;
+
+
+}
+/* Required font color */
+p, li {
+    color: #222; /* dark gray, readable */
+}
+
+/* Required custom font-family (you already set Comic Sans, good) */
+.section-title {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #1f3b73; /* dark blue for section headers */
+}
+
+/* Required three divs for layout + positioning */
+.section {
+    background-color: #ffffff;
+    padding: 25px;
+    margin: 25px auto;
+    width: 85%;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.hiking-section {
+    border-left: 6px solid #1f3b73;
+}
+
+.animal-section {
+    border-left: 6px solid #9c27b0;
+}
+
+.church-section {
+    border-left: 6px solid #0a7c2f;
+}
+
+/* Required anchor link styling */
+.anchor-link {
+    color: #1f3b73;
+    font-weight: bold;
+    text-decoration: underline;
+}
+.center-list {
+    width: fit-content;          /* only as wide as the list */
+    margin: 0 auto;              /* center it */
+    text-align: left;            /* keep bullets aligned with text */
+}
+
+.center-list ol {
+    padding-left: 25px;          /* proper spacing for numbers */
+}
+
+.center-list ul {
+    padding-left: 40px;          /* proper spacing for bullets */
+}
+/* ===== Center an ordered list + its nested unordered list ===== */
+
+/* Outer wrapper centers the whole block */
+.center-list-wrapper {
+  display: flex;
+  justify-content: center; /* center the list block in the page */
+  margin: 0 auto 1.5rem auto;
+  padding: 0;
+}
+
+/* The actual list container becomes an inline-block so markers stick with text */
+.center-list {
+  display: inline-block;    /* shrink to content and allow centering */
+  width: min(700px, 85%);   /* control max width so it doesn't stretch too wide */
+  text-align: left;         /* make text left-aligned inside the centered block */
+  margin: 0;
+  padding-left: 0;          /* we manage padding on the ol/ul below */
+  box-sizing: border-box;
+}
+
+
+/* optional: make the list headings match your section title style */
+.center-list .list-heading {
+  text-align: center;       /* center the heading inside the block */
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  color: #1f3b73;
+}
+
+/* The centered block containing the custom numbered list */
+.numbered-list {
+  width: min(760px, 90%);
+  display: grid;
+  grid-template-columns: 2.2em 1fr; /* left column for numbers, right for content */
+  gap: 0.5rem 1rem;
+  align-items: start;
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 30, 60, 0.06);
+  box-sizing: border-box;
+}
+
+/* Remove default list styling for the container (we use CSS counters) */
+.numbered-list ol {
+  counter-reset: item;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-column: 1 / -1; /* the ol itself occupies full width of the grid */
+}
+
+/* Each top-level li becomes a two-column grid row inside the container */
+.numbered-list ol > li {
+  display: contents; /* let li children (marker + content) participate in parent grid rows */
+}
+
+/* explicit marker cell */
+.numbered-list ol > li .num {
+  counter-increment: item;
+  content: counter(item) ".";
+  font-weight: 700;
+  font-size: 1.0rem;
+  color: #1f3b73;
+  text-align: right;
+  padding-right: 0.6rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  grid-column: 1 / 2;
+}
+
+/* content cell */
+.numbered-list ol > li .content {
+  grid-column: 2 / -1;
+  text-align: left; /* keep the text left-aligned inside the centered block */
+}
+
+/* nested unordered lists align under the content column */
+.numbered-list ol > li .content ul {
+  margin: 0.45rem 0 0.8rem 0.2rem;
+  padding-left: 1.05rem;       /* bullets indentation inside content column */
+  list-style: disc;
+  list-style-position: inside;
+}
+
+/* spacing of nested li items */
+.numbered-list li > .content li {
+  margin: 0.35rem 0;
+  line-height: 1.45;
+}
+
+/* small heading inside the block (optional) */
+.numbered-list .list-heading {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #1f3b73;
+}
+
+/* Back to top: center it */
+.back-to-top {
+  display: block;
+  width: fit-content;
+  margin: 20px auto;
+  padding: 10px 16px;
+  background: #1f3b73;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(31,59,115,0.12);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(31,59,115,0.14);
+}
+
+/* responsive tweak */
+@media (max-width: 560px) {
+  .numbered-list {
+    grid-template-columns: 1.4em 1fr;
+    padding: 14px;
+  }
+  .numbered-list .num {
+    font-size: 0.95rem;
+    padding-right: 0.35rem;
+  }
+}
+/* Center the Tableau embed */
+.tableauPlaceholder,
+.tableauViz {
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+}
+
+/* Fix Back to Top Button */
+.back-to-top {
+    display: block;
+    text-align: center;
+    margin: 40px auto;
+    font-size: 20px;
+    color: #1f3b73;
+    text-decoration: none;
+}
+/* Everything left on the Scratch page ONLY */
+.scratch-page .container,
+.scratch-page h1,
+.scratch-page h2,
+.scratch-page h3,
+.scratch-page p,
+.scratch-page ol,
+.scratch-page ul,
+.scratch-page img,
+.scratch-page iframe,
+.scratch-page .back-to-top {
+    text-align: left !important;
+    margin-left: 0 !important;
+    display: block;
+}
+
+/* Force images to left on Scratch page */
+.scratch-page img {
+    max-width: 90%;
+}
+
+/* Tableau left aligned */
+.scratch-page .tableauPlaceholder,
+.scratch-page .tableauViz {
+    margin-left: 0 !important;
+}
+
+/* Optional: indent lists nicely */
+.scratch-page ol,
+.scratch-page ul {
+    padding-left: 30px;
+}

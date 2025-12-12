@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Clean Blog - Start Bootstrap Theme</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="index.html">Home</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="post.html">Work History</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="contact.html">Game</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Arcade Hoops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #1a1a2e;
+            font-family: 'Teko', sans-serif;
+            touch-action: none; /* Prevent pull-to-refresh on mobile */
+        }
+
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 10px #ff00de;
+        }
+
+        .hud-item {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 2px solid #00fff2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+        }
+        
+        .hud-label {
+            font-size: 1rem;
+            color: #00fff2;
+            text-transform: uppercase;
+        }
+
+        .combo-text {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ff4500;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: auto;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff00de, #00fff2);
+            border: none;
+            padding: 15px 40px;
+            color: white;
+            font-size: 2rem;
+            font-family: 'Teko', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.1s, box-shadow 0.1s;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(255, 0, 222, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 600px) {
+            .hud { font-size: 1.5rem; }
+            .btn { font-size: 1.5rem; padding: 12px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlay -->
+    <div class="ui-layer">
+        <div class="hud" id="hud">
+            <div class="hud-item">
+                <span class="hud-label">Score</span>
+                <span id="scoreEl">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Time</span>
+                <span id="timeEl">60</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Best</span>
+                <span id="bestEl">0</span>
+            </div>
+        </div>
+        <div id="comboEl" class="combo-text">COMBO x2!</div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="modal">
+        <h1 class="text-6xl md:text-8xl text-white font-bold mb-4 tracking-wider" style="text-shadow: 0 0 30px #00fff2;">NEON HOOPS</h1>
+        <p class="text-xl text-gray-300 mb-8 max-w-md text-center px-4">Drag back to aim. Release to shoot. <br>Score to gain time!</p>
+        <button class="btn" onclick="startGame()">Play Game</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="modal hidden">
+        <h2 class="text-6xl text-white font-bold mb-2">TIME'S UP</h2>
+        <div class="text-4xl text-[#00fff2] mb-6">Final Score: <span id="finalScore">0</span></div>
+        <button class="btn" onclick="startGame()">Play Again</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Elements
+    const scoreEl = document.getElementById('scoreEl');
+    const timeEl = document.getElementById('timeEl');
+    const bestEl = document.getElementById('bestEl');
+    const comboEl = document.getElementById('comboEl');
+    const startScreen = document.getElementById('startScreen');
+    const gameOverScreen = document.getElementById('gameOverScreen');
+    const finalScoreEl = document.getElementById('finalScore');
+
+    // Game State
+    let gameLoopId;
+    let width, height;
+    let score = 0;
+    let timeLeft = 60;
+    let gameActive = false;
+    let highScore = localStorage.getItem('hoopsHighScore') || 0;
+    let combo = 0;
+    let lastBasketTime = 0;
+
+    // Physics Constants
+    const GRAVITY = 0.5;
+    const AIR_RESISTANCE = 0.99;
+    const BOUNCE_DAMPING = 0.7;
+
+    // Game Objects
+    let ball = {
+        x: 0, y: 0, r: 20, 
+        vx: 0, vy: 0, 
+        isDragging: false, 
+        isAirborne: false,
+        dragStartX: 0, dragStartY: 0,
+        dragCurX: 0, dragCurY: 0,
+        scored: false
+    };
+
+    let hoop = {
+        x: 0, y: 0, 
+        w: 140, // Wider backboard
+        rimR: 55, // Bigger Rim (easier)
+        rimX: 0, rimY: 0,
+        direction: 1,
+        moveSpeed: 0
+    };
+
+    let particles = [];
+    let netNodes = [];
+
+    // Resize handling
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        
+        // Reset positions based on new size
+        if(!gameActive) resetBall();
+        
+        hoop.x = width / 2;
+        // Moved hoop lower (0.35 instead of 0.25) to avoid UI overlap
+        hoop.y = height * 0.35; 
+        hoop.rimX = hoop.x;
+        hoop.rimY = hoop.y + 50;
+
+        initNet();
+    }
+    window.addEventListener('resize', resize);
+
+    // --- Input Handling ---
+    let inputStart = {x:0, y:0};
+
+    function getPos(e) {
+        if(e.touches) return {x: e.touches[0].clientX, y: e.touches[0].clientY};
+        return {x: e.clientX, y: e.clientY};
+    }
+
+    function handleStart(e) {
+        if (!gameActive || ball.isAirborne) return;
+        
+        const pos = getPos(e);
+        // Only allow dragging if clicking near the ball
+        const dist = Math.hypot(pos.x - ball.x, pos.y - ball.y);
+        
+        // Increased grab radius for easier mobile use
+        if (dist < ball.r * 5) {
+            ball.isDragging = true;
+            ball.dragStartX = pos.x;
+            ball.dragStartY = pos.y;
+            ball.dragCurX = pos.x;
+            ball.dragCurY = pos.y;
+            inputStart = pos;
+        }
+    }
+
+    function handleMove(e) {
+        if (!ball.isDragging) return;
+        e.preventDefault(); // Prevent scrolling on mobile
+        const pos = getPos(e);
+        ball.dragCurX = pos.x;
+        ball.dragCurY = pos.y;
+    }
+
+    function handleEnd(e) {
+        if (!ball.isDragging) return;
+        ball.isDragging = false;
+        ball.isAirborne = true;
+        ball.scored = false;
+
+        let pos;
+        if (e.changedTouches) {
+            pos = {x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY};
+        } else {
+            pos = {x: e.clientX, y: e.clientY};
+        }
+        
+        const dx = ball.dragStartX - pos.x;
+        const dy = ball.dragStartY - pos.y;
+        
+        // Increased power sensitivity (easier to shoot far)
+        const power = 0.22; 
+        
+        ball.vx = dx * power;
+        ball.vy = dy * power;
+        
+        // Cap max speed
+        const maxSpeed = 40;
+        const speed = Math.hypot(ball.vx, ball.vy);
+        if (speed > maxSpeed) {
+            ball.vx = (ball.vx / speed) * maxSpeed;
+            ball.vy = (ball.vy / speed) * maxSpeed;
+        }
+    }
+
+    window.addEventListener('mousedown', handleStart);
+    window.addEventListener('mousemove', handleMove);
+    window.addEventListener('mouseup', handleEnd);
+    
+    window.addEventListener('touchstart', handleStart, {passive: false});
+    window.addEventListener('touchmove', handleMove, {passive: false});
+    window.addEventListener('touchend', handleEnd);
+
+    // --- Game Logic ---
+
+    function startGame() {
+        score = 0;
+        timeLeft = 60;
+        combo = 0;
+        hoop.moveSpeed = 0;
+        gameActive = true;
+        
+        startScreen.classList.add('hidden');
+        gameOverScreen.classList.add('hidden');
+        
+        resize(); // Set initial positions
+        updateHUD();
+        
+        // Start Loops
+        if (gameLoopId) cancelAnimationFrame(gameLoopId);
+        lastTime = performance.now();
+        gameLoopId = requestAnimationFrame(gameLoop);
+        
+        // Timer
+        clearInterval(window.timerInterval);
+        window.timerInterval = setInterval(() => {
+            if (!gameActive) return;
+            timeLeft--;
+            updateHUD();
+            if (timeLeft <= 0) endGame();
+        }, 1000);
+    }
+
+    function endGame() {
+        gameActive = false;
+        clearInterval(window.timerInterval);
+        gameOverScreen.classList.remove('hidden');
+        finalScoreEl.innerText = score;
+        
+        if (score > highScore) {
+            highScore = score;
+            localStorage.setItem('hoopsHighScore', highScore);
+        }
+        updateHUD();
+    }
+
+    function resetBall() {
+        ball.isAirborne = false;
+        ball.isDragging = false;
+        ball.scored = false;
+        ball.vx = 0;
+        ball.vy = 0;
+        
+        // Randomize spawn slightly x
+        const margin = width * 0.2;
+        ball.x = margin + Math.random() * (width - margin * 2);
+        ball.y = height - 150; // Near bottom
+    }
+
+    function updateHUD() {
+        scoreEl.innerText = score;
+        timeEl.innerText = timeLeft;
+        bestEl.innerText = highScore;
+    }
+
+    function spawnParticles(x, y, color) {
+        for(let i=0; i<20; i++) {
+            particles.push({
+                x: x, y: y,
+                vx: (Math.random() - 0.5) * 10,
+                vy: (Math.random() - 0.5) * 10,
+                life: 1.0,
+                color: color
+            });
+        }
+    }
+
+    function showCombo(amount) {
+        comboEl.innerText = `COMBO x${amount}!`;
+        comboEl.style.opacity = 1;
+        comboEl.style.top = '50%';
+        
+        // Simple animation reset
+        requestAnimationFrame(() => {
+            comboEl.style.transition = 'all 0.5s ease-out';
+            comboEl.style.top = '40%';
+            comboEl.style.opacity = 0;
+        });
+    }
+
+    // --- Net Physics (Simple Cloth) ---
+    function initNet() {
+        netNodes = [];
+        const segments = 7; // More segments for wider hoop
+        const rows = 4;
+        const rimWidth = hoop.rimR * 2;
+        
+        for(let r=0; r<rows; r++) {
+            let rowNodes = [];
+            for(let i=0; i<segments; i++) {
+                // Initial positions in a circle/oval shape below rim
+                // Simplified: 2D trapezoid shape
+                let w = rimWidth * (1 - r*0.15); // Taper
+                let x = hoop.rimX - w/2 + (w/segments)*i + (w/segments)/2;
+                let y = hoop.rimY + (r * 15);
+                
+                rowNodes.push({x: x, y: y, ox: x, oy: y});
+            }
+            netNodes.push(rowNodes);
+        }
+    }
+
+    function updateNet() {
+        // Very simple spring animation - return to origin
+        for(let row of netNodes) {
+            for(let node of row) {
+                // Spring back to original pos
+                node.x += (node.ox - node.x) * 0.1;
+                node.y += (node.oy - node.y) * 0.1;
+                
+                // Interaction with ball
+                if(ball.isAirborne) {
+                    let dx = ball.x - node.x;
+                    let dy = ball.y - node.y;
+                    let dist = Math.hypot(dx, dy);
+                    if(dist < ball.r + 5) {
+                        let force = (ball.r + 5 - dist) * 0.2;
+                        node.x -= (dx/dist) * force;
+                        node.y -= (dy/dist) * force;
+                        
+                        // Slow ball slightly when hitting net
+                        ball.vx *= 0.98;
+                        ball.vy *= 0.98;
+                    }
+                }
+            }
+        }
+    }
+
+    // --- Main Loop ---
+    function gameLoop() {
+        update();
+        draw();
+        if (gameActive || particles.length > 0) {
+            gameLoopId = requestAnimationFrame(gameLoop);
+        }
+    }
+
+    function update() {
+        // Move Hoop logic (if score high enough)
+        if(score >= 10) {
+            hoop.moveSpeed = 1 + (score * 0.05);
+            if(hoop.moveSpeed > 5) hoop.moveSpeed = 5;
+            
+            hoop.x += hoop.direction * hoop.moveSpeed;
+            
+            // Bounds
+            if(hoop.x > width - 100 || hoop.x < 100) {
+                hoop.direction *= -1;
+            }
+            
+            // Sync components
+            hoop.rimX = hoop.x;
+            
+            // Update net origins
+            const segments = 7;
+            const rimWidth = hoop.rimR * 2;
+            for(let r=0; r<netNodes.length; r++) {
+                for(let i=0; i<segments; i++) {
+                    let w = rimWidth * (1 - r*0.15);
+                    let ox = hoop.rimX - w/2 + (w/segments)*i + (w/segments)/2;
+                    netNodes[r][i].ox = ox;
+                }
+            }
+        }
+
+        // Ball Physics
+        if (ball.isAirborne) {
+            ball.vy += GRAVITY;
+            ball.vx *= AIR_RESISTANCE;
+            ball.vy *= AIR_RESISTANCE;
+            
+            ball.x += ball.vx;
+            ball.y += ball.vy;
+
+            // Floor Collision
+            if (ball.y + ball.r > height) {
+                ball.y = height - ball.r;
+                ball.vy *= -BOUNCE_DAMPING;
+                
+                // Friction on floor
+                ball.vx *= 0.8; 
+
+                // Reset if stopped or went off screen
+                if (Math.abs(ball.vy) < 2 && Math.abs(ball.vx) < 1) {
+                   setTimeout(resetBall, 200); // Small delay before reset
+                }
+            }
+
+            // Wall Collision
+            if (ball.x - ball.r < 0) {
+                ball.x = ball.r;
+                ball.vx *= -BOUNCE_DAMPING;
+            } else if (ball.x + ball.r > width) {
+                ball.x = width - ball.r;
+                ball.vx *= -BOUNCE_DAMPING;
+            }
+
+            // Hoop Collision
+            
+            let bbX = hoop.x - hoop.w/2;
+            let bbY = hoop.y - 80;
+            let bbW = hoop.w;
+            let bbH = 130; 
+            
+            let rimY = hoop.rimY;
+            let rimLeft = {x: hoop.rimX - hoop.rimR, y: rimY};
+            let rimRight = {x: hoop.rimX + hoop.rimR, y: rimY};
+
+            // Helper for circle collision
+            const checkPointCollision = (px, py) => {
+                let dx = ball.x - px;
+                let dy = ball.y - py;
+                let dist = Math.hypot(dx, dy);
+                if (dist < ball.r + 2) { // Made thickness slightly smaller (2) so ball doesn't clip as much
+                    // Bounce
+                    let nx = dx / dist;
+                    let ny = dy / dist;
+                    
+                    let dot = ball.vx * nx + ball.vy * ny;
+                    ball.vx = ball.vx - 2 * dot * nx;
+                    ball.vy = ball.vy - 2 * dot * ny;
+                    
+                    ball.x = px + nx * (ball.r + 3);
+                    ball.y = py + ny * (ball.r + 3);
+                    
+                    ball.vx *= 0.6;
+                    ball.vy *= 0.6;
+                    return true;
+                }
+                return false;
+            };
+
+            let hitRim = checkPointCollision(rimLeft.x, rimLeft.y);
+            if(!hitRim) hitRim = checkPointCollision(rimRight.x, rimRight.y);
+
+            // Backboard collision 
+            if (ball.x > bbX && ball.x < bbX + bbW && ball.y > bbY && ball.y < bbY + bbH) {
+                if(Math.abs(ball.y - (hoop.rimY - 40)) < 50 && Math.abs(ball.x - hoop.x) < hoop.w/2) {
+                     if(ball.y < hoop.rimY && Math.abs(ball.vy) > 0) {
+                         // Simple bounce X if hitting board
+                         // Only if strictly behind rim center X?
+                         // Just act as wall if moving towards it
+                         if (Math.abs(ball.x - hoop.x) < hoop.w/2) {
+                            // Don't bounce if just grazing
+                         }
+                     }
+                }
+            }
+
+            // Scoring Logic (The "Swish")
+            if (!ball.scored && ball.vy > 0) { // Moving down
+                if (ball.y > hoop.rimY && ball.y < hoop.rimY + 30) {
+                    if (ball.x > rimLeft.x + 5 && ball.x < rimRight.x - 5) {
+                        // SCORED!
+                        ball.scored = true;
+                        score++;
+                        timeLeft += 2; 
+                        spawnParticles(ball.x, ball.y, '#00fff2');
+                        
+                        let now = Date.now();
+                        if (now - lastBasketTime < 3000) { 
+                            combo++;
+                        } else {
+                            combo = 1;
+                        }
+                        lastBasketTime = now;
+                        
+                        if(combo > 1) {
+                            score += combo; 
+                            showCombo(combo);
+                        }
+
+                        updateHUD();
+                    }
+                }
+            }
+        }
+
+        updateNet();
+
+        // Particle Update
+        for(let i=particles.length-1; i>=0; i--) {
+            let p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= 0.02;
+            if(p.life <= 0) particles.splice(i, 1);
+        }
+    }
+
+    function draw() {
+        ctx.fillStyle = '#1a1a2e';
+        ctx.fillRect(0, 0, width, height);
+
+        // Draw Background Court Details
+        let grad = ctx.createLinearGradient(0, height, 0, height/2);
+        grad.addColorStop(0, '#252540');
+        grad.addColorStop(1, '#1a1a2e');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, height/2, width, height/2);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(width/2, height/2);
+        ctx.lineTo(width/2, height);
+        ctx.moveTo(width/2 - 200, height/2);
+        ctx.lineTo(0, height);
+        ctx.moveTo(width/2 + 200, height/2);
+        ctx.lineTo(width, height);
+        ctx.moveTo(0, height * 0.85);
+        ctx.bezierCurveTo(width/3, height*0.7, width*2/3, height*0.7, width, height*0.85);
+        ctx.stroke();
+
+        // Draw Hoop Components
+        
+        // 1. Stand/Pole (adjust for new height)
+        ctx.fillStyle = '#333';
+        ctx.fillRect(hoop.x - 5, 0, 10, hoop.y);
+        
+        // 2. Backboard
+        let bbX = hoop.x - hoop.w/2;
+        ctx.fillStyle = '#EEE';
+        ctx.fillRect(bbX, hoop.y - 80, hoop.w, 90);
+        ctx.strokeStyle = '#ff0055';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(hoop.x - 30, hoop.y - 30, 60, 40);
+        ctx.strokeRect(bbX, hoop.y - 80, hoop.w, 90);
+
+        // 3. Back Rim 
+        ctx.beginPath();
+        ctx.ellipse(hoop.rimX, hoop.rimY, hoop.rimR, 8, 0, Math.PI, 0); 
+        ctx.strokeStyle = '#fa0';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        
+        // Draw Net (Back part)
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for(let r=0; r<netNodes.length-1; r++) {
+            for(let i=0; i<netNodes[r].length; i++) {
+                let n = netNodes[r][i];
+                if(r < netNodes.length-1) {
+                    let next = netNodes[r+1][i];
+                    ctx.moveTo(n.x, n.y);
+                    ctx.lineTo(next.x, next.y);
+                }
+                if(i < netNodes[r].length-1) {
+                    let next = netNodes[r][i+1];
+                    ctx.moveTo(n.x, n.y);
+                    ctx.lineTo(next.x, next.y);
+                }
+            }
+        }
+        ctx.stroke();
+
+        drawBall(ball.x, ball.y, ball.r);
+
+        // 4. Front Rim
+        ctx.beginPath();
+        ctx.ellipse(hoop.rimX, hoop.rimY, hoop.rimR, 8, 0, 0, Math.PI); 
+        ctx.strokeStyle = '#fa0';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Trajectory Guide
+        if(ball.isDragging) {
+            const dx = ball.dragStartX - ball.dragCurX;
+            const dy = ball.dragStartY - ball.dragCurY;
+            
+            // Draw Drag Line (Slingshot visual)
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(0, 255, 242, 0.5)';
+            ctx.lineWidth = 2;
+            ctx.moveTo(ball.x, ball.y);
+            ctx.lineTo(ball.x + (ball.dragCurX - ball.dragStartX), ball.y + (ball.dragCurY - ball.dragStartY));
+            ctx.stroke();
+
+            // Draw Trajectory Prediction
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; // Stronger visual
+            ctx.lineWidth = 3;
+            ctx.setLineDash([5, 10]);
+            
+            let simX = ball.x;
+            let simY = ball.y;
+            let simVx = dx * 0.22; // Must match power var in handleEnd
+            let simVy = dy * 0.22;
+            
+            // Cap max speed prediction
+            const maxSpeed = 40;
+            const speed = Math.hypot(simVx, simVy);
+            if (speed > maxSpeed) {
+                simVx = (simVx / speed) * maxSpeed;
+                simVy = (simVy / speed) * maxSpeed;
+            }
+
+            // Simulate 20 frames
+            ctx.moveTo(simX, simY);
+            for(let i=0; i<15; i++) {
+                simVy += GRAVITY;
+                simX += simVx;
+                simY += simVy;
+                ctx.lineTo(simX, simY);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        // Draw Particles
+        for(let p of particles) {
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3, 0, Math.PI*2);
+            ctx.fill();
+            ctx.globalAlpha = 1.0;
+        }
+    }
+
+    function drawBall(x, y, r) {
+        ctx.save();
+        ctx.translate(x, y);
+        
+        let rot = (ball.x * 0.1); 
+        ctx.rotate(rot);
+
+        // Ball Body
+        let grad = ctx.createRadialGradient(-5, -5, 2, 0, 0, r);
+        grad.addColorStop(0, '#ff8c00');
+        grad.addColorStop(1, '#b34700');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI*2);
+        ctx.fill();
+
+        // Ball Lines
+        ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(0, r);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI*2); 
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(-r, 0);
+        ctx.quadraticCurveTo(0, r*0.5, r, 0);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    bestEl.innerText = highScore;
+    resize();
+
+</script>
+</body>
+</html>

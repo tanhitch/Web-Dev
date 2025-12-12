@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hobbies</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- External Stylesheet (YOUR mystyles.css) -->
+    <link rel="stylesheet" href="mystyles.css">
+
+    <!-- Page-Specific Styling -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+            color: #222;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #1f3b73;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Headings */
+        h1,
+        h2 {
+            margin: 25px auto;
+            padding: 0 20px;
+            max-width: 900px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            font-weight: 300;
+            color: #444;
+        }
+
+        /* Images */
+        img {
+            max-width: 90%;
+            height: auto;
+            border-radius: 12px;
+            margin: 25px 0;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Video */
+        iframe {
+            margin-top: 25px;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 12px;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1f3b73;
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Back to Top Link */
+        .anchor-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1f3b73;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .anchor-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body id="top" class="scratch-page">
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Game</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>I go to church every week</h1>
+
+        <h2 class="subtitle">
+            I served a two year mission for my church in the Albuquerque New Mexico Mission and here
+            is a little Christmas message from my church for you!
+        </h2>
+
+        <!-- YouTube Video -->
+        <iframe src="https://www.youtube.com/embed/KivPQ_fAHKs?si=eg47gGrXHSTQEue1" title="YouTube video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+
+        <!-- Hiking Section -->
+<h2 class="subtitle">I'm from AZ and I love to go on hikes in the Superstition Mountains</h2>
+
+<!-- Centered list container -->
+<div class="center-list-wrapper">
+  <div class="numbered-list">
+    <ol>
+        <li>
+            <div class="num"></div>
+            <div class="content">
+                <strong>Why I love hiking in the Superstitions</strong>
+                <ul>
+                    <li>The sunrise views on the trail</li>
+                    <li>The fresh, clean Arizona air</li>
+                    <li>Getting away from noise and crowds</li>
+                    <li>Seeing desert wildlife</li>
+                </ul>
+            </div>
+        </li>
+
+        <li>
+            <div class="num"></div>
+            <div class="content">
+                <strong>My favorite types of trails</strong>
+                <ul>
+                    <li>Ridge trails</li>
+                    <li>Canyon routes</li>
+                    <li>Waterfall trails when it's raining</li>
+                </ul>
+            </div>
+        </li>
+    </ol>
+  </div>
+</div>
+
+<img src="assets/img/scratch-bg.jpg" alt="Superstition Mountains">
+
+<!-- Tableau Chart Centered -->
+<div class="tableau-center">
+    <div class='tableauPlaceholder' id='viz1765571017077'>
+        <noscript>
+            <a href='#'>
+                <img alt='Dashboard 1'
+                     src='https://public.tableau.com/static/images/Mo/MountainHikes/Dashboard1/1_rss.png'
+                     style='border:none;' />
+            </a>
+        </noscript>
+
+        <object class='tableauViz'>
+            <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+            <param name='embed_code_version' value='3' />
+            <param name='site_root' value='' />
+            <param name='name' value='MountainHikes/Dashboard1' />
+            <param name='tabs' value='no' />
+            <param name='toolbar' value='yes' />
+            <param name='static_image'
+                value='https://public.tableau.com/static/images/Mo/MountainHikes/Dashboard1/1.png' />
+            <param name='animate_transition' value='yes' />
+            <param name='display_static_image' value='yes' />
+            <param name='display_spinner' value='yes' />
+            <param name='display_overlay' value='yes' />
+            <param name='display_count' value='yes' />
+            <param name='language' value='en-US' />
+        </object>
+    </div>
+</div>
+
+<script type='text/javascript'>
+    var divElement = document.getElementById('viz1765571017077');
+    var vizElement = divElement.getElementsByTagName('object')[0];
+    vizElement.style.width = '100%';
+    vizElement.style.height = '900px';
+
+    var scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+
+    <h2 class="subtitle">I also love animals and have a dog and chickens at my house</h2>
+
+    <img src="assets/img/sample-scratch-bg.jpg" alt="Animals">
+
+
+
+
+    </div>
+    <a href="#top" class="back-to-top">Back to Top</a>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Tanner's Website — Created with ❤️ and HTML
+    </footer>
+</body>
+</html>
